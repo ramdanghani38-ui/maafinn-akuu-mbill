@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>maaf ya, liaaa 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffe3ef; --bg2:#ffc2dc; --card:#fff7fb; --ink:#8a2f5b; --soft:#d6659b;
+  --line:#ffb3d1; --hood:#ff9ec6; --bubble:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#3a1428; --bg2:#5a1f3f; --card:#4a1a34; --ink:#ffd9ea; --soft:#ff9ec6;
+    --line:#8a3a62; --hood:#ff9ec6; --bubble:#5f2444;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#3a1428; --bg2:#5a1f3f; --card:#4a1a34; --ink:#ffd9ea; --soft:#ff9ec6;
+  --line:#8a3a62; --hood:#ff9ec6; --bubble:#5f2444;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{
+  margin:0; min-height:100%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  font-family:'Quicksand',ui-rounded,'Trebuchet MS',sans-serif; color:var(--ink);
+  padding:24px 16px; overflow-x:hidden; user-select:none; -webkit-user-select:none;
+}
+.float{position:fixed; pointer-events:none; opacity:.5; animation:up linear infinite; z-index:0}
+@keyframes up{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(40deg)}}
+.pop{position:fixed; pointer-events:none; z-index:50; font-size:22px}
+
+/* amplop */
+#envelope{
+  position:relative; z-index:2; width:100%; max-width:320px; text-align:center; cursor:pointer;
+  background:none; border:0; font-family:inherit; color:var(--ink);
+}
+#envelope .env{
+  position:relative; height:190px; background:var(--card); border:3px dashed var(--line);
+  border-radius:20px; box-shadow:0 14px 0 -6px var(--line), 0 24px 40px rgba(214,101,155,.25);
+  overflow:hidden; animation:wiggle 2.4s ease-in-out infinite;
+}
+#envelope .flap{
+  position:absolute; inset:0 0 auto 0; height:110px; background:var(--hood);
+  clip-path:polygon(0 0,100% 0,50% 100%); opacity:.85;
+}
+#envelope .seal{position:absolute; left:50%; top:78px; transform:translateX(-50%); font-size:40px}
+#envelope p{margin:18px 0 0; font-weight:700; font-size:17px}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}}
+
+/* kartu */
+.card{
+  position:relative; z-index:2; width:100%; max-width:380px; background:var(--card);
+  border:3px dashed var(--line); border-radius:34px; padding:26px 22px 24px;
+  box-shadow:0 14px 0 -6px var(--line), 0 24px 40px rgba(214,101,155,.25);
+  text-align:center; display:none;
+}
+.card.open{display:block; animation:rise .8s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(60px) scale(.7); opacity:0}to{transform:none; opacity:1}}
+.card .bow{position:absolute; top:-18px; right:22px; font-size:34px; transform:rotate(18deg)}
+
+.mascot{position:relative; width:150px; margin:0 auto 4px; cursor:pointer}
+.mascot svg{width:100%; height:auto; display:block; transform-origin:50% 90%; animation:sway 3s ease-in-out infinite}
+.mascot.bounce svg{animation:boing .6s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.18,.85)}60%{transform:scale(.92,1.12)}100%{transform:scale(1)}}
+#bubble{
+  position:absolute; left:100%; top:-6px; margin-left:-6px; width:150px; padding:8px 12px;
+  background:var(--bubble); border:2px solid var(--line); border-radius:16px 16px 16px 4px;
+  font-size:13.5px; font-weight:700; line-height:1.4; text-align:left;
+  opacity:0; transform:scale(.6); transform-origin:0 100%; transition:.25s; pointer-events:none;
+}
+#bubble.on{opacity:1; transform:scale(1)}
+.hint{font-size:12px; opacity:.7; margin:0 0 4px}
+
+h1{font-family:'Pacifico',cursive; font-weight:400; font-size:30px; margin:6px 0 12px; color:var(--soft)}
+#msg{
+  min-height:230px; text-align:left; font-size:16px; line-height:1.7; font-weight:500;
+  white-space:pre-wrap; word-wrap:break-word; user-select:text; -webkit-user-select:text;
+}
+.cursor{display:inline-block; width:2px; height:1.1em; background:var(--soft); margin-left:2px; vertical-align:-2px; animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+#ask{display:none; margin-top:10px}
+#ask.show{display:block; animation:rise .6s}
+#ask .q{font-family:'Pacifico',cursive; font-size:22px; color:var(--soft); margin:0 0 10px}
+#arena{position:relative; height:84px}
+.btn{
+  position:absolute; border:0; font:700 15px 'Quicksand',sans-serif; padding:12px 20px;
+  border-radius:999px; cursor:pointer; transition:left .25s, top .25s, transform .15s; white-space:nowrap;
+}
+.btn:active{transform:scale(.94)}
+.btn:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+#yes{background:var(--hood); color:#fff; left:8%; top:10px; font-size:16px; box-shadow:0 5px 0 #e67aa9}
+#no{background:var(--card); color:var(--ink); border:2px solid var(--line); left:56%; top:10px}
+#again{display:none; margin:12px auto 0; border:0; background:var(--hood); color:#fff; font:700 15px 'Quicksand',sans-serif; padding:12px 22px; border-radius:999px; cursor:pointer}
+#again.show{display:block}
+@media (prefers-reduced-motion: reduce){ .mascot svg,.float,#envelope .env{animation:none} }
+</style>
+</head>
+<body>
+
+<div id="floaters" aria-hidden="true"></div>
+
+<button id="envelope" type="button" aria-label="buka surat">
+  <div class="env"><div class="flap"></div><div class="seal">💌</div></div>
+  <p>ada surat buat liaaa 💗<br><span style="font-weight:500;font-size:14px">ketuk untuk buka ya</span></p>
+</button>
+
+<main class="card" id="card">
+  <span class="bow" aria-hidden="true">🎀</span>
+
+  <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="ketuk kelinci">
+    <svg viewBox="0 0 200 190" aria-hidden="true">
+      <ellipse cx="62" cy="40" rx="20" ry="42" fill="#ff9ec6"/>
+      <ellipse cx="62" cy="44" rx="10" ry="30" fill="#ffd0e3"/>
+      <ellipse cx="138" cy="40" rx="20" ry="42" fill="#ff9ec6"/>
+      <ellipse cx="138" cy="44" rx="10" ry="30" fill="#ffd0e3"/>
+      <ellipse cx="100" cy="108" rx="78" ry="72" fill="#ff9ec6"/>
+      <ellipse cx="100" cy="116" rx="60" ry="52" fill="#fff4ee"/>
+      <g transform="translate(142 78) rotate(15)">
+        <path d="M0 0 L-22 -14 L-22 14 Z" fill="#ff5a9a"/>
+        <path d="M0 0 L22 -14 L22 14 Z" fill="#ff5a9a"/>
+        <circle r="6" fill="#ff8fbc"/>
+      </g>
+      <g id="eyes">
+        <ellipse cx="76" cy="116" rx="6" ry="8" fill="#5a2a45"/>
+        <ellipse cx="124" cy="116" rx="6" ry="8" fill="#5a2a45"/>
+        <circle cx="78" cy="113" r="2" fill="#fff"/>
+        <circle cx="126" cy="113" r="2" fill="#fff"/>
+      </g>
+      <ellipse cx="62" cy="136" rx="10" ry="6" fill="#ff7fb0" opacity=".55"/>
+      <ellipse cx="138" cy="136" rx="10" ry="6" fill="#ff7fb0" opacity=".55"/>
+      <ellipse cx="100" cy="128" rx="5" ry="3.5" fill="#ffb347"/>
+      <path id="mouth" d="M92 138 Q100 146 108 138" fill="none" stroke="#5a2a45" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div id="bubble"></div>
+  </div>
+  <p class="hint">ketuk kelinci atau layar, dia punya kejutan 💗</p>
+
+  <h1>buat liaaa 💗</h1>
+  <div id="msg" aria-live="polite"></div>
+
+  <div id="ask">
+    <p class="q">maafin aku ya?</p>
+    <div id="arena">
+      <button class="btn" id="yes" type="button">maafin 💗</button>
+      <button class="btn" id="no" type="button">nggak mau</button>
+    </div>
+  </div>
+  <button id="again" type="button">baca lagi 🎀</button>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var emo=['💗','🎀','🌸','💖','✨','🩷'];
+
+  // hiasan melayang
+  var fl=$('floaters');
+  for(var i=0;i<14;i++){
+    var s=document.createElement('span'); s.className='float';
+    s.textContent=emo[i%emo.length];
+    s.style.left=(Math.random()*96)+'vw';
+    s.style.animationDuration=(9+Math.random()*9)+'s';
+    s.style.animationDelay=(-Math.random()*14)+'s';
+    s.style.fontSize=(16+Math.random()*16)+'px';
+    fl.appendChild(s);
+  }
+
+  // ledakan hati dari titik tertentu
+  function burst(x,y,n){
+    if(reduce) return;
+    for(var i=0;i<n;i++){
+      var p=document.createElement('span'); p.className='pop';
+      p.textContent=emo[Math.floor(Math.random()*emo.length)];
+      p.style.left=x+'px'; p.style.top=y+'px';
+      document.body.appendChild(p);
+      var a=Math.random()*Math.PI*2, d=50+Math.random()*90;
+      p.animate([
+        {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+        {transform:'translate(calc(-50% + '+Math.cos(a)*d+'px),calc(-50% + '+(Math.sin(a)*d-40)+'px)) scale(1.2) rotate('+(Math.random()*90-45)+'deg)',opacity:0}
+      ],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(el){return function(){el.remove()}})(p);
+    }
+  }
+  // hujan hati
+  function rain(){
+    if(reduce) return;
+    for(var i=0;i<40;i++){
+      (function(i){
+        setTimeout(function(){
+          var p=document.createElement('span'); p.className='pop';
+          p.textContent=emo[Math.floor(Math.random()*emo.length)];
+          p.style.left=(Math.random()*100)+'vw'; p.style.top='-30px';
+          p.style.fontSize=(18+Math.random()*22)+'px';
+          document.body.appendChild(p);
+          p.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(110vh) rotate(260deg)',opacity:.9}],
+            {duration:2200+Math.random()*1800,easing:'ease-in'}).onfinish=function(){p.remove()};
+        },i*70);
+      })(i);
+    }
+  }
+
+  // ketuk di mana saja = hati muncul
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.closest('#no')||e.target.closest('#yes')) return;
+    burst(e.clientX,e.clientY,6);
+  });
+
+  // buka amplop
+  var started=false;
+  $('envelope').addEventListener('click',function(e){
+    if(started) return; started=true;
+    var r=this.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,22);
+    this.style.transition='.4s'; this.style.opacity='0'; this.style.transform='scale(.7) translateY(-30px)';
+    setTimeout(function(){
+      $('envelope').style.display='none';
+      $('card').classList.add('open');
+      type();
+    },420);
+  });
+
+  // kelinci bisa diketuk
+  var lines=['maaf yaa liaaa 🥺','jangan cemberut lagi dong','kamu cantik banget loh 🌸','aku sayang kamu 💗','senyum dikit aja, plis 🎀','dia nggak bakal marah lama kok~','peluk jauh dulu ya 🤗'];
+  var li=0, bt;
+  var mascot=$('mascot'), bubble=$('bubble');
+  function poke(e){
+    mascot.classList.remove('bounce'); void mascot.offsetWidth; mascot.classList.add('bounce');
+    bubble.textContent=lines[li++%lines.length]; bubble.classList.add('on');
+    clearTimeout(bt); bt=setTimeout(function(){bubble.classList.remove('on')},2200);
+    var r=mascot.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,10);
+  }
+  mascot.addEventListener('click',poke);
+  mascot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+
+  // efek mengetik
+  var text =
+"hai liaaa 🎀\n\n" +
+"aku mau minta maaf ya, soalnya udah bikin kamu kesel dan badmood. aku sadar itu salah aku, dan aku nggak mau kamu cemberut gara-gara aku.\n\n" +
+"maaf ya, sayang. aku janji bakal lebih peka dan lebih hati-hati lagi 💗\n\n" +
+"oh iya, katanya cewek yang lagi badmood itu masih tetap cantik. tapi kalau senyum, cantiknya jadi dobel. kamu mau nggak senyum sedikit aja? soalnya senyum kamu itu obat paling manjur buat aku 🌸";
+  var happy="yeay!! makasih ya liaaa udah maafin aku 🥹💗\n\nsekarang senyum dong, aku mau lihat. soalnya kamu yang lagi senyum itu bikin hariku langsung cerah 🌸🎀\n\nsayang kamu banyak-banyak 💞";
+
+  var el=$('msg'), cur=document.createElement('span'), timer;
+  cur.className='cursor';
+  function typeText(t,done){
+    clearTimeout(timer);
+    el.textContent=''; el.appendChild(cur);
+    var ch=Array.from(t), i=0;
+    (function step(){
+      if(i>=ch.length){ if(done) done(); return; }
+      el.insertBefore(document.createTextNode(ch[i]),cur);
+      var c=ch[i]; i++;
+      var d=40+Math.random()*36;
+      if(c==='\n') d=360; else if(c==='.'||c===','||c==='?') d=230;
+      timer=setTimeout(step,d);
+    })();
+  }
+  function type(){
+    $('ask').classList.remove('show'); $('again').classList.remove('show');
+    resetNo(); sad();
+    typeText(text,function(){ $('ask').classList.add('show'); });
+  }
+
+  // ekspresi
+  function happyFace(){
+    $('mouth').setAttribute('d','M90 136 Q100 156 110 136 Z');
+    $('mouth').setAttribute('fill','#ff7fb0');
+    $('eyes').innerHTML='<path d="M68 118 Q76 108 84 118" fill="none" stroke="#5a2a45" stroke-width="3" stroke-linecap="round"/><path d="M116 118 Q124 108 132 118" fill="none" stroke="#5a2a45" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function sad(){
+    $('mouth').setAttribute('d','M92 138 Q100 146 108 138');
+    $('mouth').setAttribute('fill','none');
+    $('eyes').innerHTML='<ellipse cx="76" cy="116" rx="6" ry="8" fill="#5a2a45"/><ellipse cx="124" cy="116" rx="6" ry="8" fill="#5a2a45"/><circle cx="78" cy="113" r="2" fill="#fff"/><circle cx="126" cy="113" r="2" fill="#fff"/>';
+  }
+
+  // tombol "nggak mau" yang kabur
+  var no=$('no'), yes=$('yes'), arena=$('arena'), tries=0;
+  var noText=['nggak mau','yakin?','ih jangan gitu 🥺','plis dong','hampir kena!','capek kan?'];
+  function resetNo(){ tries=0; no.textContent='nggak mau'; no.style.left='56%'; no.style.top='10px'; no.style.transform=''; yes.style.transform=''; }
+  function dodge(e){
+    if(e) e.preventDefault();
+    tries++;
+    if(tries>=6){
+      no.textContent='iya deh, maafin 💗';
+      no.style.left='50%'; no.style.top='10px';
+      no.onclick=forgive; return;
+    }
+    no.textContent=noText[Math.min(tries,noText.length-1)];
+    var w=arena.clientWidth-no.offsetWidth, h=arena.clientHeight-no.offsetHeight;
+    no.style.left=Math.max(0,Math.random()*w)+'px';
+    no.style.top=Math.max(0,Math.random()*h)+'px';
+    yes.style.transform='scale('+Math.min(1.5,1+tries*0.1)+')';
+  }
+  no.addEventListener('pointerenter',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',function(e){ if(tries<6) dodge(e); });
+
+  function forgive(){
+    $('ask').classList.remove('show');
+    happyFace();
+    var r=mascot.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2,26);
+    rain();
+    typeText(happy,function(){ $('again').classList.add('show'); });
+  }
+  yes.addEventListener('click',forgive);
+  $('again').addEventListener('click',function(){ no.onclick=null; type(); });
+})();
+</script>
+</body>
+</html>
